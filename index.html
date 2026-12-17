@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9eee5">
+<meta name="description" content="Mon Cycle — suivi personnel et privé du cycle menstruel.">
+<link rel="manifest" href="manifest.json">
+<title>Mon Cycle</title>
+<style>
+:root{--sage:#718875;--sage-dark:#405b49;--sage-pale:#e7eee5;--cream:#f8f6ef;--paper:#fffefa;--ink:#344239;--muted:#78847b;--line:#e4e8df;--rose:#d99a91;--lav:#b7abc9;--gold:#d8b978;--shadow:0 12px 32px #405b4910}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit} button{cursor:pointer}
+.shell{max-width:760px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(88px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 12px}
+.brand{display:flex;gap:10px;align-items:center}.brandmark{width:42px;height:42px;border-radius:15px;background:var(--sage-pale);display:grid;place-items:center;font-size:23px}
+h1{font:600 23px Georgia,serif;margin:0;color:var(--sage-dark)}.subbrand{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.iconbtn{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:10px;color:var(--sage-dark)}
+.hero{background:linear-gradient(135deg,#e6eee3,#f3f1e7);border:1px solid #dfe7dc;border-radius:25px;padding:20px;box-shadow:var(--shadow);margin:8px 0 16px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--sage);font-weight:700}
+.hero h2{font:600 25px/1.2 Georgia,serif;color:var(--sage-dark);margin:8px 0}.hero p{margin:5px 0;color:#617064}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.metric{background:#ffffffb8;border:1px solid #ffffffd9;border-radius:16px;padding:12px}.metric b{display:block;font:600 22px Georgia,serif;color:var(--sage-dark)}.metric small{color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;position:sticky;top:0;background:var(--cream);padding:8px 0;z-index:3}
+.tab{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:10px 4px;color:var(--muted);font-size:12px}.tab.active{background:var(--sage-dark);color:white;border-color:var(--sage-dark)}
+.page{display:none}.page.active{display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+.card h3{font:600 19px Georgia,serif;color:var(--sage-dark);margin:0 0 12px}
+.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.muted{color:var(--muted)}.small{font-size:12px}
+.btn{border:0;border-radius:14px;background:var(--sage-dark);color:white;padding:12px 16px;font-weight:600}.btn.secondary{background:var(--sage-pale);color:var(--sage-dark)}.btn.ghost{background:transparent;color:var(--sage-dark);border:1px solid var(--line)}.btn.danger{background:#f8e9e6;color:#914e48}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px;color:var(--ink);outline-color:var(--sage)}textarea{min-height:80px;resize:vertical}
+label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin:10px 0 5px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid .full{grid-column:1/-1}
+.pills{display:flex;flex-wrap:wrap;gap:7px}.pill{border:1px solid var(--line);border-radius:30px;padding:8px 11px;background:white;color:var(--ink);font-size:13px}.pill.selected{background:var(--sage-pale);border-color:var(--sage);color:var(--sage-dark)}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.calendar-head strong{font:600 19px Georgia,serif;color:var(--sage-dark)}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.dow{font-size:11px;color:var(--muted);padding:6px 0}.day{border:0;background:transparent;border-radius:12px;min-height:40px;color:var(--ink);position:relative}.day.today{outline:1px solid var(--sage)}.day.period{background:#f2d9d4;color:#814e49}.day.fertile{background:#e5eee0;color:#49664e}.day.ovulation:after{content:"";position:absolute;width:5px;height:5px;background:var(--sage-dark);border-radius:50%;bottom:4px;left:calc(50% - 2px)}.day.other{color:#c4c9c1}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.notice{background:#f5f2e8;border-radius:14px;padding:12px;color:#716747;font-size:12px;margin:10px 0}
+.listitem{padding:11px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:var(--sage-pale);border-radius:15px;padding:13px}.stat b{display:block;font:600 23px Georgia,serif;color:var(--sage-dark)}
+.chatbox{height:280px;overflow:auto;background:#faf9f4;border-radius:15px;padding:12px;border:1px solid var(--line)}.bubble{max-width:90%;padding:11px 13px;border-radius:15px;margin:8px 0;font-size:13px;white-space:pre-wrap}.bubble.bot{background:#e8eee5;color:#435848;border-top-left-radius:4px}.bubble.user{background:#dce7dc;margin-left:auto;border-top-right-radius:4px}
+.lock{position:fixed;inset:0;background:var(--cream);z-index:20;display:flex;align-items:center;justify-content:center;padding:24px}.lockbox{width:min(360px,100%);text-align:center;background:var(--paper);padding:26px;border-radius:25px;border:1px solid var(--line);box-shadow:var(--shadow)}.pin{font-size:26px;text-align:center;letter-spacing:.5em}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 5px}
+.hidden{display:none!important}
+@media(min-width:650px){.hero-grid{grid-template-columns:repeat(4,1fr)}.tabs{position:static}.shell{padding-top:16px}}
+</style>
+</head>
+<body>
+<div id="lockscreen" class="lock">
+ <div class="lockbox">
+  <div style="font-size:38px">🌿</div><h1 id="lockTitle">Bienvenue dans Mon Cycle</h1>
+  <p class="muted" id="lockText">Créons ton code personnel à 4 chiffres.</p>
+  <input id="pinInput" class="pin" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+  <p id="pinError" style="color:#a65b52;font-size:12px;min-height:18px"></p>
+  <button class="btn" id="pinButton" style="width:100%">Continuer</button>
+  <p class="small muted" style="margin-top:16px">Tes données restent enregistrées sur cet appareil.</p>
+ </div>
+</div>
+<div class="shell">
+<header><div class="brand"><div class="brandmark">🌿</div><div><h1>Mon Cycle</h1><div class="subbrand">Mon espace personnel</div></div></div><button class="iconbtn" id="lockNow" title="Verrouiller">🔒</button></header>
+<section class="hero">
+ <div class="eyebrow" id="todayLabel">Ton espace bien-être</div>
+ <h2 id="heroTitle">À l'écoute de ton corps</h2>
+ <p id="heroText">Ajoute tes premières dates de règles pour commencer à découvrir ton rythme.</p>
+ <div class="hero-grid">
+  <div class="metric"><b id="cycleDay">—</b><small>Jour du cycle</small></div>
+  <div class="metric"><b id="nextPeriod">—</b><small>Prochaines règles estimées</small></div>
+  <div class="metric"><b id="cycleLength">—</b><small>Durée moyenne du cycle</small></div>
+  <div class="metric"><b id="phase">—</b><small>Phase estimée</small></div>
+ </div>
+</section>
+<nav class="tabs">
+ <button class="tab active" data-page="home">⌂ Accueil</button><button class="tab" data-page="calendar">▦ Calendrier</button><button class="tab" data-page="journal">✎ Journal</button><button class="tab" data-page="insights">✿ Analyse</button>
+</nav>
+<main>
+<section id="home" class="page active">
+ <div class="card"><div class="row between"><h3>Commencer ici</h3><span>🌱</span></div>
+  <p class="muted small">Enregistre le premier jour de tes règles. Tu pourras ensuite ajouter les jours de fin et tes observations.</p>
+  <div class="formgrid"><div><label>Premier jour des règles</label><input type="date" id="periodStart"></div><div><label>Dernier jour (facultatif)</label><input type="date" id="periodEnd"></div></div>
+  <button class="btn" id="savePeriod" style="width:100%;margin-top:12px">Enregistrer mes règles</button>
+ </div>
+ <div class="card"><h3>Ton petit conseil du jour</h3><div id="dailyAdvice" class="muted">Tes suggestions apparaîtront ici lorsque tu auras renseigné ton cycle.</div></div>
+ <div class="card"><h3>Dernières observations</h3><div id="recentLogs" class="muted small">Aucune observation pour le moment.</div><button class="btn secondary" style="width:100%;margin-top:12px" data-goto="journal">Ajouter une observation</button></div>
+ <div class="notice">Les estimations de cycle et de fertilité sont indicatives. Elles ne permettent pas de confirmer une ovulation ni d'éviter une grossesse.</div>
+</section>
+<section id="calendar" class="page">
+ <div class="card"><div class="calendar-head"><button class="iconbtn" id="prevMonth">‹</button><strong id="monthTitle"></strong><button class="iconbtn" id="nextMonth">›</button></div>
+ <div class="calendar" id="calendarGrid"></div>
+ <div class="legend"><span><i class="dot" style="background:#d99a91"></i>Règles saisies</span><span><i class="dot" style="background:#a9c2a4"></i>Fenêtre fertile estimée</span><span><i class="dot" style="background:#405b49"></i>Ovulation estimée</span></div>
+ </div>
+ <div class="card"><h3>Repères de ton cycle</h3><div id="cycleDetails" class="muted small">Ajoute tes dates de règles pour afficher tes repères.</div></div>
+</section>
+<section id="journal" class="page">
+ <div class="card"><h3>Mon journal du jour</h3><label>Date</label><input type="date" id="logDate">
+ <label>Humeur</label><div class="pills" id="moods"><button class="pill" data-value="Sereine">😌 Sereine</button><button class="pill" data-value="Heureuse">😊 Heureuse</button><button class="pill" data-value="Énergique">✨ Énergique</button><button class="pill" data-value="Anxieuse">😟 Anxieuse</button><button class="pill" data-value="Triste">😔 Triste</button><button class="pill" data-value="Irritable">😤 Irritable</button><button class="pill" data-value="Fatiguée">😴 Fatiguée</button></div>
+ <label>Symptômes et ressentis</label><div class="pills" id="symptoms"><button class="pill" data-value="Crampes">Crampes</button><button class="pill" data-value="Maux de tête">Maux de tête</button><button class="pill" data-value="Ballonnements">Ballonnements</button><button class="pill" data-value="Seins sensibles">Seins sensibles</button><button class="pill" data-value="Acné">Acné</button><button class="pill" data-value="Fatigue">Fatigue</button><button class="pill" data-value="Pertes cervicales">Pertes cervicales</button><button class="pill" data-value="Douleurs pelviennes">Douleurs pelviennes</button></div>
+ <div class="formgrid"><div><label>Douleur (0 à 10)</label><input type="number" id="pain" min="0" max="10" value="0"></div><div><label>Énergie (0 à 10)</label><input type="number" id="energy" min="0" max="10" value="5"></div></div>
+ <label>Notes personnelles</label><textarea id="notes" placeholder="Comment te sens-tu aujourd'hui ?"></textarea>
+ <button class="btn" id="saveLog" style="width:100%;margin-top:12px">Enregistrer mon journal</button>
+ </div>
+ <div class="card"><h3>Mon historique quotidien</h3><div id="logHistory" class="small muted">Aucune entrée enregistrée.</div></div>
+</section>
+<section id="insights" class="page">
+ <div class="card"><h3>Ce que ton cycle raconte</h3><div class="statgrid"><div class="stat"><b id="avgCycle">—</b><small>Cycle moyen</small></div><div class="stat"><b id="avgPeriod">—</b><small>Durée moyenne des règles</small></div><div class="stat"><b id="recordedCycles">0</b><small>Débuts de règles enregistrés</small></div><div class="stat"><b id="logCount">0</b><small>Journaux enregistrés</small></div></div><div id="insightText" class="muted small" style="margin-top:14px">Les tendances se préciseront au fil des cycles saisis.</div></div>
+ <div class="card"><h3>Assistante Mon Cycle</h3><p class="small muted">Une première assistante locale, sans envoi de données : elle utilise tes dates et observations pour proposer des pistes générales. La conversation IA avancée sera ajoutée dans une prochaine étape sécurisée.</p><div id="chat" class="chatbox"><div class="bubble bot">Bonjour 🌿 Je peux t'aider à comprendre les estimations de ton cycle. Que souhaites-tu savoir ?</div></div><div class="row" style="margin-top:10px"><input id="chatInput" placeholder="Pose-moi une question…" style="flex:1"><button class="btn" id="sendChat">Envoyer</button></div><div class="pills" style="margin-top:10px"><button class="pill prompt">Pourquoi cette phase ?</button><button class="pill prompt">Que puis-je observer ?</button><button class="pill prompt">Explique ma fenêtre fertile</button></div></div>
+ <div class="card"><h3>Mes données et ma confidentialité</h3><p class="small muted">Les informations sont conservées dans le stockage local de ce navigateur. Le code à 4 chiffres verrouille l'interface, mais ne chiffre pas encore les données stockées. Évite de partager cet appareil ou ton profil navigateur si tu souhaites préserver leur confidentialité.</p><div class="row" style="flex-wrap:wrap"><button class="btn secondary" id="exportData">Exporter mes données</button><label class="btn secondary" style="margin:0;cursor:pointer">Importer<input id="importData" type="file" accept="application/json" hidden></label><button class="btn danger" id="deleteData">Tout effacer</button></div></div>
+</section>
+</main>
+<footer>Mon Cycle · Un outil de suivi personnel, pas un dispositif médical.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='monCycleDataV1', PINKEY='monCyclePinV1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"periods":[],"logs":[]}');
+let selectedMood='',selectedSymptoms=[],viewDate=new Date(),pinMode='setup';
+const today=new Date(); const iso=d=>{let x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,10)};
+const parse=s=>new Date(s+'T12:00:00'); const diff=(a,b)=>Math.round((b-a)/86400000);
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function sortedPeriods(){return [...data.periods].sort((a,b)=>a.start.localeCompare(b.start))}
+function cycleLengths(){let p=sortedPeriods(),out=[];for(let i=1;i<p.length;i++){let n=diff(parse(p[i-1].start),parse(p[i].start));if(n>10&&n<100)out.push(n)}return out}
+function avg(a){return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null}
+function currentInfo(){let p=sortedPeriods(),last=p.filter(x=>x.start<=iso(today)).slice(-1)[0],lens=cycleLengths(),cl=avg(lens)||28;if(!last)return {last:null,cl,day:null,next:null,ov:null};let start=parse(last.start),day=diff(start,today)+1,next=new Date(start);next.setDate(next.getDate()+cl);let ov=new Date(next);ov.setDate(ov.getDate()-14);return {last,cl,day,next,ov}}
+function fmt(d){return d?d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'—'}
+function phase(day,cl){if(!day)return '—';let ov=cl-14;if(day<=5)return 'Menstruelle';if(day<ov-5)return 'Folliculaire';if(day<=ov+1)return 'Ovulatoire';return 'Lutéale'}
+function advice(){let c=currentInfo();if(!c.last)return 'Commence par saisir le premier jour de tes dernières règles. Je pourrai ensuite estimer les grandes étapes de ton cycle.';let ph=phase(c.day,c.cl);let tips={Menstruelle:'Tu as peut-être envie de ralentir. Observe ton niveau d’énergie, hydrate-toi et choisis le repos ou le mouvement doux selon ton confort.',Folliculaire:'Cette phase est souvent associée à une remontée progressive des œstrogènes. Observe comment évoluent ton énergie et ton humeur.',Ovulatoire:'La période autour de l’ovulation peut s’accompagner de changements de glaire cervicale ou de sensations pelviennes. Les signes varient beaucoup.',Lutéale:'Tu peux observer ton sommeil, ton humeur, ton appétit et d’éventuels symptômes prémenstruels. Note ce qui est habituel pour toi.'};return tips[ph]||tips.Lutéale}
+function render(){let c=currentInfo();$('todayLabel').textContent=today.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});$('cycleDay').textContent=c.day?'J'+c.day:'—';$('nextPeriod').textContent=c.last?fmt(c.next):'—';$('cycleLength').textContent=c.last?c.cl+' jours':'—';$('phase').textContent=c.last?phase(c.day,c.cl):'—';$('heroTitle').textContent=c.last?'Ton cycle, à ton rythme':'À l’écoute de ton corps';$('heroText').textContent=c.last?'Voici tes repères estimés. Ils évolueront avec les cycles que tu renseigneras.':'Ajoute tes premières dates de règles pour commencer à découvrir ton rythme.';$('dailyAdvice').textContent=advice();renderCalendar();renderLogs();renderStats()}
+function renderCalendar(){let y=viewDate.getFullYear(),m=viewDate.getMonth(),first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();$('monthTitle').textContent=first.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});let html=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(x=>`<div class="dow">${x}</div>`).join('');for(let i=0;i<offset;i++)html+='<div></div>';let c=currentInfo();for(let d=1;d<=days;d++){let date=new Date(y,m,d),s=iso(date),cl='day';if(s===iso(today))cl+=' today';let isPeriod=data.periods.some(p=>s>=p.start&&s<=(p.end||p.start));if(isPeriod)cl+=' period';if(c.last){let ov=new Date(c.ov),from=new Date(ov);from.setDate(from.getDate()-5);let to=new Date(ov);to.setDate(to.getDate()+1);if(date>=from&&date<=to)cl+=' fertile';if(s===iso(ov))cl+=' ovulation'}html+=`<button class="${cl}" title="${s}" onclick="selectCalendarDate('${s}')">${d}</button>`} $('calendarGrid').innerHTML=html;let fertile='';if(c.last){let from=new Date(c.ov);from.setDate(from.getDate()-5);let to=new Date(c.ov);to.setDate(to.getDate()+1);fertile=`<div class="listitem">Fenêtre fertile estimée : <b>${fmt(from)} – ${fmt(to)}</b></div><div class="listitem">Ovulation estimée : <b>${fmt(c.ov)}</b></div><div class="listitem">Prochaines règles estimées : <b>${fmt(c.next)}</b></div>`}$('cycleDetails').innerHTML=fertile||'Ajoute tes dates de règles pour afficher tes repères.'}
+window.selectCalendarDate=s=>{ $('logDate').value=s;switchPage('journal')};
+function renderLogs(){let logs=[...data.logs].sort((a,b)=>b.date.localeCompare(a.date));$('recentLogs').innerHTML=logs.length?logs.slice(0,3).map(l=>`<div class="listitem"><b>${fmt(parse(l.date))}</b> · ${l.mood||'Humeur non précisée'}<div class="muted">${(l.symptoms||[]).join(', ')||'Aucun symptôme noté'}</div></div>`).join(''):'Aucune observation pour le moment.';$('logHistory').innerHTML=logs.length?logs.map(l=>`<div class="listitem"><b>${fmt(parse(l.date))}</b> · ${l.mood||'—'}<div>${(l.symptoms||[]).join(', ')}</div><div class="muted">Douleur : ${l.pain}/10 · Énergie : ${l.energy}/10</div>${l.notes?`<div>${escapeHtml(l.notes)}</div>`:''}</div>`).join(''):'Aucune entrée enregistrée.'}
+function renderStats(){let c=currentInfo(),p=sortedPeriods(),dur=p.map(x=>x.end?diff(parse(x.start),parse(x.end))+1:null).filter(x=>x&&x>0&&x<20);$('avgCycle').textContent=avg(cycleLengths())?avg(cycleLengths())+' j':'—';$('avgPeriod').textContent=avg(dur)?avg(dur)+' j':'—';$('recordedCycles').textContent=p.length;$('logCount').textContent=data.logs.length;$('insightText').textContent=p.length<3?'Enregistre plusieurs cycles pour obtenir une moyenne plus représentative. Les cycles peuvent naturellement varier.':`Tu as enregistré ${p.length} débuts de règles. La durée moyenne calculée à partir des intervalles disponibles est de ${avg(cycleLengths())||'—'} jours. Compare ces estimations à tes observations personnelles.`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function switchPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo(0,0)}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchPage(b.dataset.page));document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>switchPage(b.dataset.goto));
+$('periodStart').value=iso(today);$('logDate').value=iso(today);
+$('savePeriod').onclick=()=>{let s=$('periodStart').value,e=$('periodEnd').value;if(!s)return alert('Choisis le premier jour des règles.');if(e&&e<s)return alert('La date de fin doit être égale ou postérieure à la date de début.');let old=data.periods.find(x=>x.start===s);if(old){old.end=e||old.end}else data.periods.push({start:s,end:e});save();alert('Tes dates ont été enregistrées 🌿')};
+$('prevMonth').onclick=()=>{viewDate.setMonth(viewDate.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{viewDate.setMonth(viewDate.getMonth()+1);renderCalendar()};
+document.querySelectorAll('#moods .pill').forEach(b=>b.onclick=()=>{selectedMood=b.dataset.value;document.querySelectorAll('#moods .pill').forEach(x=>x.classList.toggle('selected',x===b))});
+document.querySelectorAll('#symptoms .pill').forEach(b=>b.onclick=()=>{let v=b.dataset.value;selectedSymptoms=selectedSymptoms.includes(v)?selectedSymptoms.filter(x=>x!==v):[...selectedSymptoms,v];b.classList.toggle('selected',selectedSymptoms.includes(v))});
+$('saveLog').onclick=()=>{let date=$('logDate').value;if(!date)return alert('Choisis une date.');let entry={date,mood:selectedMood,symptoms:selectedSymptoms,pain:Math.max(0,Math.min(10,+$('pain').value||0)),energy:Math.max(0,Math.min(10,+$('energy').value||0)),notes:$('notes').value};data.logs=data.logs.filter(x=>x.date!==date);data.logs.push(entry);save();alert('Ton journal est enregistré. Prends soin de toi 🌿')};
+function assistantReply(q){let c=currentInfo(),ph=phase(c.day,c.cl),l=data.logs.filter(x=>x.date>=iso(new Date(Date.now()-30*86400000)));let lower=q.toLowerCase();if(!c.last)return 'Je n’ai pas encore assez d’informations. Ajoute le premier jour de tes dernières règles pour que je puisse calculer des repères indicatifs.';if(lower.includes('fertile')||lower.includes('ovul'))return `D’après le cycle moyen estimé de ${c.cl} jours, l’ovulation serait autour du ${fmt(c.ov)} et la fenêtre fertile théorique autour du ${(()=>{let d=new Date(c.ov);d.setDate(d.getDate()-5);return fmt(d)})()} au ${(()=>{let d=new Date(c.ov);d.setDate(d.getDate()+1);return fmt(d)})()}. Ce calcul au calendrier est très approximatif : il ne confirme pas l’ovulation et ne doit pas servir de contraception.`;if(lower.includes('phase'))return `Tu serais actuellement en phase ${ph.toLowerCase()} (jour ${c.day} estimé). Les phases sont calculées à partir de la date de début et d'une durée de cycle moyenne ; elles ne mesurent pas tes hormones.`;if(lower.includes('sympt')||lower.includes('douleur')){let all=l.flatMap(x=>x.symptoms||[]);let freq={};all.forEach(x=>freq[x]=(freq[x]||0)+1);let top=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,4);return top.length?'Dans tes journaux des 30 derniers jours, tu as noté : '+top.map(x=>x[0]+' ('+x[1]+' fois)').join(', ')+'. Avec davantage d’entrées, nous pourrons observer si certains symptômes reviennent à des moments similaires.':'Tu n’as pas encore assez de symptômes enregistrés pour dégager une tendance. Tu peux noter tes ressentis dans le journal.'}return `Avec les données actuelles, ton cycle moyen estimé est de ${c.cl} jours et tu es au jour ${c.day} du cycle, en phase ${ph.toLowerCase()} estimée. Tu peux me demander des explications sur les phases, les symptômes ou la fenêtre fertile. Je ne pose pas de diagnostic : en cas de douleur importante, de saignement inhabituel ou d’inquiétude, demande un avis médical.`}
+function sendMessage(q){if(!q.trim())return;let chat=$('chat');chat.innerHTML+=`<div class="bubble user">${escapeHtml(q)}</div><div class="bubble bot">${escapeHtml(assistantReply(q))}</div>`;chat.scrollTop=chat.scrollHeight;$('chatInput').value=''}
+$('sendChat').onclick=()=>sendMessage($('chatInput').value);$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage(e.target.value)});document.querySelectorAll('.prompt').forEach(b=>b.onclick=()=>sendMessage(b.textContent));
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mon-cycle-export.json';a.click();URL.revokeObjectURL(a.href)};
+$('importData').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(!Array.isArray(obj.periods)||!Array.isArray(obj.logs))throw 0;data=obj;save();alert('Import terminé.')}catch{alert('Fichier invalide.')}};
+$('deleteData').onclick=()=>{if(confirm('Effacer toutes les dates et observations de cet appareil ?')){data={periods:[],logs:[]};save()}};
+function setupLock(){let saved=localStorage.getItem(PINKEY);pinMode=saved?'unlock':'setup';$('lockTitle').textContent=saved?'Mon Cycle':'Bienvenue dans Mon Cycle';$('lockText').textContent=saved?'Saisis ton code à 4 chiffres.':'Crée ton code personnel à 4 chiffres.';$('pinButton').textContent=saved?'Déverrouiller':'Créer mon code';$('pinInput').value=''}
+async function hashPin(p){let bytes=new TextEncoder().encode(p);let digest=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+$('pinButton').onclick=async()=>{let p=$('pinInput').value;if(!/^\d{4}$/.test(p)){$('pinError').textContent='Entre exactement 4 chiffres.';return}try{let h=await hashPin(p);if(pinMode==='setup'){localStorage.setItem(PINKEY,h);unlock()}else if(h===localStorage.getItem(PINKEY)){unlock()}else $('pinError').textContent='Code incorrect. Réessaie.'}catch{$('pinError').textContent='Le verrouillage nécessite un navigateur récent en HTTPS.'}};
+function unlock(){$('lockscreen').classList.add('hidden');$('pinError').textContent='';render()}
+function lock(){ $('lockscreen').classList.remove('hidden');setupLock()}
+$('lockNow').onclick=lock;setupLock();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

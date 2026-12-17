@@ -1,0 +1,12 @@
+{
+  "name": "Mon Cycle",
+  "short_name": "Mon Cycle",
+  "description": "Suivi personnel et privé du cycle menstruel",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f6ef",
+  "theme_color": "#e9eee5",
+  "lang": "fr",
+  "icons": []
+}
